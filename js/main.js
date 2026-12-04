@@ -3,12 +3,12 @@
    JavaScript puro (Vanilla JS). Fiel ao arquivo de referência.
    ========================================================================= */
 
-var WA_NUMBER = "5511972243329";
+var WA_NUMBER = (window.ON_CFG && window.ON_CFG.wa) || "5511972243329";
 function waLink(t) { return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t); }
 
 // ---- Configuração de rastreamento (preencha para ativar; vazio = nada é carregado) ----
-var ON_TRACKING = { gtmId: "", ga4Id: "", gadsId: "", gadsConversionLabel: "" };
-var ON_APPEND_ORIGIN = true;   // true = acrescenta termo e campanha do anúncio na mensagem do WhatsApp
+var ON_TRACKING = (window.ON_CFG && window.ON_CFG.t) || { gtmId: "", ga4Id: "", gadsId: "", gadsConversionLabel: "" };
+var ON_APPEND_ORIGIN = (window.ON_CFG && typeof window.ON_CFG.origin === "boolean") ? window.ON_CFG.origin : true;   // true = acrescenta termo e campanha do anúncio na mensagem do WhatsApp
 
 // Origem do clique (parâmetros do anúncio) para o time comercial
 (function () {
